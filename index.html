@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ========== META & CONFIGURATION ========== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title data-i18n="meta.title">Edulangues — Traduction & Interprétation</title>
+    <meta name="description" content="Services linguistiques certifiés en 8 langues. Traduction de documents, interprétation en direct, transcription et traduction assermentée. Demandez un devis." data-i18n="meta.description">
+    
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:title" content="Edulangues — Traduction & Interprétation de Précision">
+    <meta property="og:description" content="Services linguistiques certifiés en 8 langues. Traducteurs natifs, devis personnalisé.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://edulangues.com">
+    <meta property="og:image" content="https://edulangues.com/assets/og-image.jpg"><!-- REPLACE with branded OG image -->
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_CI">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Edulangues — Traduction & Interprétation">
+    <meta name="twitter:description" content="Services linguistiques certifiés en 8 langues. Devis personnalisé.">
+    <meta name="twitter:image" content="https://edulangues.com/assets/og-image.jpg"><!-- REPLACE with branded OG image -->
+    
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com data:; connect-src 'self' https://wa.me; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    
+    <!-- Favicon (inline SVG globe emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+    
+    <!-- ========== FONTS (Merriweather + Inter) ========== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    
+    <!-- ========== STYLES ========== -->
+    <style>
+        /* === CSS Custom Properties === */
+        :root {
+            --navy: #0A2342;
+            --red: #B31B34;
+            --white: #FFFFFF;
+            --gray-light: #F4F6F8;
+            --gray-mid: #E0E0E0;
+            --text-dark: #1A1A1A;
+            --text-medium: #4A4A4A;
+            --overlay: rgba(0, 0, 0, 0.70);
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Inter', sans-serif;
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+            --radius: 2px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+            --nav-height: 56px;
+        }
+
+        /* === Reset === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding-top: var(--nav-height);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+
+        /* === Skip Link === */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: var(--space-sm);
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 0.5rem 1rem;
+            z-index: 200;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: top 0.2s;
+        }
+        .skip-link:focus { top: 0.5rem; }
+
+        /* === Navigation === */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 var(--space-md);
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.97);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+        @supports (backdrop-filter: blur(10px)) {
+            nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); }
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.3px;
+            flex-shrink: 0;
+        }
+        .logo span { color: var(--red); }
+
+        .nav-right { display: flex; align-items: center; gap: var(--space-xs); }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            gap: 2px;
+            border: 1px solid var(--gray-mid);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 0.35rem 0.5rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: background 0.15s;
+            border-radius: 0;
+        }
+        .lang-btn.active { background: var(--navy); }
+        .lang-btn:not(.active):hover { background: var(--gray-light); }
+
+        /* Hamburger */
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+        }
+        .menu-toggle svg { width: 24px; height: 24px; }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 1px solid var(--gray-mid);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-md);
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        #mobile-menu.open { display: flex; }
+        #mobile-menu a {
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--text-dark);
+        }
+        #mobile-menu a:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* Desktop Nav (hidden on mobile) */
+        .desktop-nav { display: none; }
+
+        /* === Hero === */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+        }
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--overlay);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: var(--space-xl) var(--space-md);
+            max-width: 600px;
+            text-shadow: var(--text-shadow);
+        }
+        .hero-content h1 {
+            color: var(--white);
+            font-size: 1.9rem;
+            margin-bottom: var(--space-sm);
+            text-shadow: var(--text-shadow);
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+            margin-bottom: var(--space-lg);
+            opacity: 0.92;
+            line-height: 1.5;
+            text-shadow: var(--text-shadow);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            min-height: 48px;
+        }
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(179, 27, 52, 0.3);
+        }
+        .btn-primary:hover {
+            background: #9e162d;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(179, 27, 52, 0.4);
+        }
+        .hero-secondary-link {
+            display: inline-block;
+            margin-top: var(--space-sm);
+            color: var(--white);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            text-shadow: var(--text-shadow);
+            transition: opacity 0.2s;
+        }
+        .hero-secondary-link:hover { opacity: 1; }
+
+        /* === Sections General === */
+        .section { padding: var(--space-xl) var(--space-md); }
+        .section-light { background: var(--gray-light); }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-heading { text-align: center; margin-bottom: var(--space-lg); }
+        .section-heading h2 { margin-bottom: 0.2rem; }
+        .section-heading p { color: var(--text-medium); font-size: 0.95rem; }
+
+        /* === Stats === */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xs);
+            text-align: center;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            flex: 1 1 100px;
+            min-width: 90px;
+            max-width: 140px;
+            padding: var(--space-sm);
+        }
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--navy);
+            display: block;
+        }
+        .stat-label { font-size: 0.8rem; color: var(--text-medium); display: block; margin-top: 2px; }
+        @supports (display: grid) {
+            .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+            .stat-item { max-width: none; }
+        }
+
+        /* === Services === */
+        .service-card {
+            padding: var(--space-md);
+            border-left: 3px solid var(--red);
+            margin-bottom: var(--space-sm);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            transition: box-shadow 0.2s;
+        }
+        .service-card:nth-child(odd) { background: var(--white); }
+        .service-card:nth-child(even) { background: var(--gray-light); }
+        .service-card:hover { box-shadow: var(--shadow-md); }
+        .service-card h3 { font-size: 1.1rem; margin: 0.3rem 0; color: var(--navy); }
+        .service-card p { color: var(--text-medium); font-size: 0.9rem; }
+        .service-card svg { width: 28px; height: 28px; color: var(--red); flex-shrink: 0; }
+
+        /* === Languages === */
+        .lang-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            justify-content: center;
+        }
+        .lang-item {
+            background: var(--white);
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--navy);
+            box-shadow: var(--shadow-sm);
+            flex: 0 0 auto;
+        }
+        @supports (display: grid) {
+            .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); max-width: 500px; margin: 0 auto; }
+        }
+
+        /* === Notre Équipe Carousel === */
+        .carousel-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            text-align: center;
+            padding: var(--space-lg) var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: var(--space-sm);
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-mid);
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            padding: 0;
+        }
+        .carousel-dot.active { background: var(--navy); }
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-track { transition: none; }
+        }
+
+        /* === How It Works === */
+        .steps-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .step-item {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: flex-start;
+            position: relative;
+            padding-bottom: var(--space-md);
+        }
+        .step-item:last-child { padding-bottom: 0; }
+        .step-num {
+            background: var(--navy);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            font-family: var(--font-heading);
+            z-index: 2;
+        }
+        .step-connector {
+            position: absolute;
+            left: 19px;
+            top: 44px;
+            width: 2px;
+            height: calc(100% - 44px);
+            background: var(--gray-mid);
+            z-index: 0;
+        }
+        .step-item:last-child .step-connector { display: none; }
+        .step-body h4 { font-size: 1rem; margin-bottom: 2px; }
+        .step-body p { font-size: 0.85rem; color: var(--text-medium); }
+
+        /* === Form === */
+        .quote-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--gray-light);
+            padding: var(--space-md);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .form-group { margin-bottom: var(--space-sm); }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid var(--gray-mid);
+            border-radius: var(--radius);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background: var(--white);
+            transition: border 0.15s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230A2342' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            padding-right: 2rem;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(10,35,66,0.08);
+        }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group .error-msg {
+            color: var(--red);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+        .form-group.error .error-msg { display: block; }
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea { border-color: var(--red); }
+        .form-submit-area { text-align: center; margin-top: var(--space-md); }
+        .form-whatsapp-link {
+            display: block;
+            text-align: center;
+            margin-top: var(--space-sm);
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Confirmation */
+        .confirmation {
+            display: none;
+            text-align: center;
+            padding: var(--space-lg) var(--space-md);
+            background: var(--gray-light);
+            border-radius: var(--radius);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .confirmation.active { display: block; }
+        .confirmation .check-icon { font-size: 3rem; margin-bottom: var(--space-sm); }
+        .confirmation h3 { color: var(--navy); margin-bottom: var(--space-sm); }
+        .confirmation p { font-size: 0.9rem; color: var(--text-medium); margin-bottom: var(--space-xs); }
+        .confirmation .privacy-note { font-size: 0.8rem; margin-top: var(--space-sm); opacity: 0.7; }
+
+        /* === Back to Top === */
+        .back-to-top {
+            position: fixed;
+            bottom: 60px;
+            right: var(--space-md);
+            width: 44px;
+            height: 44px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.3s, transform 0.3s, bottom 0.3s;
+            box-shadow: var(--shadow-md);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top.bottom-adjusted { bottom: 20px; }
+
+        /* === Cookie Notice === */
+        .cookie-notice {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.6rem var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            font-size: 0.8rem;
+            z-index: 98;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .cookie-notice.hidden { display: none; }
+        .cookie-dismiss {
+            background: var(--white);
+            color: var(--navy);
+            border: none;
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+
+        /* === Footer === */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: var(--space-lg) var(--space-md) 4rem;
+            text-align: center;
+        }
+        footer .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        footer .footer-logo span { color: var(--red); }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin: var(--space-md) 0;
+            font-size: 0.85rem;
+        }
+        .footer-links a {
+            color: var(--white);
+            opacity: 0.8;
+            transition: opacity 0.2s;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .footer-links a:hover { opacity: 1; }
+        .footer-contact { font-size: 0.85rem; opacity: 0.8; margin-bottom: var(--space-sm); }
+        .footer-contact a { color: var(--white); text-decoration: underline; }
+        .footer-privacy {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            max-width: 500px;
+            margin: var(--space-md) auto 0;
+            line-height: 1.5;
+        }
+        .footer-bottom { margin-top: var(--space-md); font-size: 0.75rem; opacity: 0.5; }
+        .footer-whatsapp-hint { font-size: 0.8rem; opacity: 0.7; margin-top: 4px; }
+        .footer-lang { display: flex; justify-content: center; margin: var(--space-sm) 0; }
+
+        /* === Media Queries (Tablet & Desktop) === */
+        @media (min-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero { min-height: 85vh; }
+            .hero-content { padding: var(--space-xl); }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .section { padding: var(--space-xl); }
+            .menu-toggle { display: none; }
+            #mobile-menu { display: none !important; }
+            .desktop-nav {
+                display: flex;
+                gap: 1.8rem;
+                align-items: center;
+                list-style: none;
+            }
+            .desktop-nav a {
+                font-weight: 500;
+                font-size: 0.9rem;
+                color: var(--text-dark);
+                transition: color 0.15s;
+            }
+            .desktop-nav a:hover { color: var(--red); }
+            .desktop-nav .nav-cta {
+                background: var(--navy);
+                color: var(--white) !important;
+                padding: 0.45rem 1.1rem;
+                border-radius: var(--radius);
+                font-weight: 600;
+            }
+            .desktop-nav .nav-cta:hover { background: #0c2f54 !important; color: var(--white) !important; }
+            .stats-row { max-width: 600px; margin: 0 auto; }
+            .carousel-slide { font-size: 1.3rem; }
+            .quote-form { padding: var(--space-lg); }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content h1 { font-size: 3.2rem; }
+            .hero-content { max-width: 650px; }
+            /* Show 3 carousel slides on desktop */
+            .carousel-slide { flex: 0 0 33.333%; }
+            .carousel-dots { display: none; }
+        }
+
+        /* === Print Styles === */
+        @media print {
+            nav, .hero-bg-image, .hero-overlay, .menu-toggle, .lang-toggle,
+            .btn, .hero-secondary-link, .form-whatsapp-link, .back-to-top,
+            .cookie-notice, .carousel-dots {
+                display: none !important;
+            }
+            body { font-size: 12pt; color: #000; padding-top: 0; }
+            .hero { min-height: auto; }
+            .hero-content h1 { color: #000; text-shadow: none; }
+            .hero-content { color: #000; text-shadow: none; }
+            .section { padding: 1rem 0; page-break-inside: avoid; }
+            footer { padding-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== SKIP LINK ========== -->
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipLink">Passer au contenu</a>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav role="navigation" aria-label="Navigation principale">
+        <a href="#" class="logo" aria-label="Edulangues — Accueil">Edul<span>angues</span></a>
+        <div class="nav-right">
+            <div class="lang-toggle" role="group" aria-label="Changer la langue" data-i18n-attr="aria-label:lang.switchTo">
+                <button class="lang-btn active" aria-label="Français — langue actuelle" aria-pressed="true" data-lang="fr" data-i18n-attr="aria-label:lang.frActive">🇫🇷</button>
+                <button class="lang-btn" aria-label="Passer en anglais" aria-pressed="false" data-lang="en" data-i18n-attr="aria-label:lang.enInactive">🇬🇧</button>
+            </div>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu de navigation" data-i18n-attr="aria-label:a11y.menuOpen">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+        <!-- Desktop Nav -->
+        <ul class="desktop-nav">
+            <li><a href="#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="#languages" data-i18n="nav.languages">Langues</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.howItWorks">Comment ça marche</a></li>
+            <li><a href="#quote" class="nav-cta" data-i18n="nav.requestQuote">Demander un devis</a></li>
+        </ul>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" role="navigation" aria-label="Menu principal">
+            <a href="#services" data-i18n="nav.services">Services</a>
+            <a href="#languages" data-i18n="nav.languages">Langues</a>
+            <a href="#how-it-works" data-i18n="nav.howItWorks">Comment ça marche</a>
+            <a href="#quote" data-i18n="nav.requestQuote">Demander un devis</a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="main-content">
+        <!-- REPLACE: Change src and srcset to your own image -->
+        <img 
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=750&q=80"
+            srcset="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=750&q=80 750w,
+                    https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80 1200w"
+            sizes="100vw"
+            alt=""
+            decoding="async"
+            fetchpriority="high"
+            class="hero-bg-image"
+        >
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-i18n="hero.headline">Traduction & Interprétation de Précision</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Services linguistiques certifiés en 8 langues. Traduction de documents, interprétation en direct, transcription et traduction assermentée.</p>
+            <a href="#quote" class="btn btn-primary" data-i18n="hero.cta">Demander un devis</a>
+            <br>
+            <a href="#how-it-works" class="hero-secondary-link" data-i18n="hero.howItWorks">Comment ça marche →</a>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="section">
+        <div class="container">
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label" data-i18n="stats.documents">documents traduits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label" data-i18n="stats.clients">clients satisfaits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label" data-i18n="stats.experience">ans d'expérience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="section section-light" id="services">
+        <div class="container">
+            <div class="section-heading">
+                <h2 data-i18n="services.heading">Nos Services</h2>
+                <p data-i18n="services.subtitle">Solutions linguistiques complètes</p>
+            </div>
+            <div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+                    <h3 data-i18n="services.docTitle">Traduction de Documents</h3>
+                    <p data-i18n="services.docDesc">Nous traduisons différents types de documents : juridique, médical, technique, marketing, finance, mines et énergies, etc.</p>
+                </div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h4"/><path d="M3 10V5a2 2 0 0 1 2-2h4"/><path d="M13 3h4a2 2 0 0 1 2 2v5"/><path d="M21 10v7a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+                    <h3 data-i18n="services.interpTitle">Interprétation en Direct</h3>
+                    <p data-i18n="services.interpDesc">Interprétation en temps réel par vidéo ou téléphone pour vos réunions, conférences et rendez-vous professionnels.</p>
+                </div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    <h3 data-i18n="services.transcTitle">Transcription Audio/Vidéo</h3>
+                    <p data-i18n="services.transcDesc">Transcription fidèle et traduction d'interviews, podcasts, webinaires et enregistrements avec précision.</p>
+                </div>
+                <div class="service-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <h3 data-i18n="services.certTitle">Traduction Certifiée / Assermentée</h3>
+                    <p data-i18n="services.certDesc">Traductions officielles certifiées acceptées par les tribunaux, les administrations et les universités.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LANGUAGES ========== -->
+    <section class="section" id="languages">
+        <div class="container">
+            <div class="section-heading">
+                <h2 data-i18n="languages.heading">Langues</h2>
+                <p data-i18n="languages.subtitle">Toutes les combinaisons disponibles parmi nos 8 langues</p>
+            </div>
+            <div class="lang-grid">
+                <div class="lang-item">🇫🇷 <span data-i18n="languages.fr">Français</span></div>
+                <div class="lang-item">🇬🇧 <span data-i18n="languages.en">Anglais</span></div>
+                <div class="lang-item">🇪🇸 <span data-i18n="languages.es">Espagnol</span></div>
+                <div class="lang-item">🇨🇳 <span data-i18n="languages.zh">Chinois</span></div>
+                <div class="lang-item">🇮🇹 <span data-i18n="languages.it">Italien</span></div>
+                <div class="lang-item">🇩🇪 <span data-i18n="languages.de">Allemand</span></div>
+                <div class="lang-item">🇵🇹 <span data-i18n="languages.pt">Portugais</span></div>
+                <div class="lang-item">🇹🇷 <span data-i18n="languages.tr">Turc</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NOTRE ÉQUIPE ========== -->
+    <section class="section section-light" id="team">
+        <div class="container">
+            <div class="section-heading">
+                <h2 data-i18n="team.heading">Notre Équipe</h2>
+            </div>
+            <div class="carousel-container" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide" data-i18n="team.slide1">Traducteurs expérimentés et certifiés</div>
+                    <div class="carousel-slide" data-i18n="team.slide2">Confidentialité à toutes les étapes</div>
+                    <div class="carousel-slide" data-i18n="team.slide3">Contrôle de qualité et suivi continu</div>
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                    <button class="carousel-dot active" data-index="0" aria-label="Diapositive 1"></button>
+                    <button class="carousel-dot" data-index="1" aria-label="Diapositive 2"></button>
+                    <button class="carousel-dot" data-index="2" aria-label="Diapositive 3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-heading">
+                <h2 data-i18n="howItWorks.heading">Comment ça marche</h2>
+                <p data-i18n="howItWorks.subtitle">Un processus simple et transparent</p>
+            </div>
+            <div class="steps-vertical">
+                <div class="step-item">
+                    <div class="step-num">01</div>
+                    <div class="step-connector"></div>
+                    <div class="step-body">
+                        <h4 data-i18n="howItWorks.step1Title">Demander un devis</h4>
+                        <p data-i18n="howItWorks.step1Desc">Remplissez le formulaire avec les détails de votre projet.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">02</div>
+                    <div class="step-connector"></div>
+                    <div class="step-body">
+                        <h4 data-i18n="howItWorks.step2Title">Recevoir votre devis</h4>
+                        <p data-i18n="howItWorks.step2Desc">Nous vous envoyons un devis personnalisé sous 24h.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">03</div>
+                    <div class="step-connector"></div>
+                    <div class="step-body">
+                        <h4 data-i18n="howItWorks.step3Title">Confirmer & Payer</h4>
+                        <p data-i18n="howItWorks.step3Desc">Approuvez le devis et procédez au paiement.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">04</div>
+                    <div class="step-body">
+                        <h4 data-i18n="howItWorks.step4Title">Livraison</h4>
+                        <p data-i18n="howItWorks.step4Desc">Recevez votre document traduit ou rejoignez votre session d'interprétation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== QUOTE FORM ========== -->
+    <section class="section section-light" id="quote">
+        <div class="container">
+            <div class="section-heading">
+                <h2 data-i18n="form.heading">Demander un devis</h2>
+                <p data-i18n="form.subtitle">Parlez-nous de votre projet et nous vous répondrons rapidement</p>
+            </div>
+
+            <!-- Form -->
+            <form class="quote-form" id="quoteForm" novalidate>
+                <!-- Nom -->
+                <div class="form-group">
+                    <label for="name" data-i18n="form.name">Nom complet *</label>
+                    <input type="text" id="name" required placeholder="" data-i18n-attr="placeholder:form.namePlaceholder">
+                    <span class="error-msg" data-i18n="form.errorRequired">Ce champ est obligatoire.</span>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="form-group">
+                    <label for="whatsapp" data-i18n="form.whatsapp">Numéro WhatsApp (ou téléphone) *</label>
+                    <input type="tel" id="whatsapp" required placeholder="+225 XX XX XX XX">
+                    <span class="error-msg" data-i18n="form.errorPhone">Veuillez entrer un numéro valide.</span>
+                </div>
+
+                <!-- Langue source -->
+                <div class="form-group">
+                    <label for="sourceLang" data-i18n="form.sourceLang">Langue source *</label>
+                    <select id="sourceLang" required>
+                        <option value="Français" selected data-i18n="languages.fr">🇫🇷 Français</option>
+                        <option value="Anglais" data-i18n="languages.en">🇬🇧 Anglais</option>
+                        <option value="Espagnol" data-i18n="languages.es">🇪🇸 Espagnol</option>
+                        <option value="Chinois" data-i18n="languages.zh">🇨🇳 Chinois</option>
+                        <option value="Italien" data-i18n="languages.it">🇮🇹 Italien</option>
+                        <option value="Allemand" data-i18n="languages.de">🇩🇪 Allemand</option>
+                        <option value="Portugais" data-i18n="languages.pt">🇵🇹 Portugais</option>
+                        <option value="Turc" data-i18n="languages.tr">🇹🇷 Turc</option>
+                    </select>
+                    <span class="error-msg" data-i18n="form.errorRequired">Ce champ est obligatoire.</span>
+                </div>
+
+                <!-- Langue cible -->
+                <div class="form-group">
+                    <label for="targetLang" data-i18n="form.targetLang">Langue cible *</label>
+                    <select id="targetLang" required>
+                        <option value="Anglais" selected data-i18n="languages.en">🇬🇧 Anglais</option>
+                        <option value="Français" data-i18n="languages.fr">🇫🇷 Français</option>
+                        <option value="Espagnol" data-i18n="languages.es">🇪🇸 Espagnol</option>
+                        <option value="Chinois" data-i18n="languages.zh">🇨🇳 Chinois</option>
+                        <option value="Italien" data-i18n="languages.it">🇮🇹 Italien</option>
+                        <option value="Allemand" data-i18n="languages.de">🇩🇪 Allemand</option>
+                        <option value="Portugais" data-i18n="languages.pt">🇵🇹 Portugais</option>
+                        <option value="Turc" data-i18n="languages.tr">🇹🇷 Turc</option>
+                    </select>
+                    <span class="error-msg" data-i18n="form.errorRequired">Ce champ est obligatoire.</span>
+                </div>
+
+                <!-- Type de service -->
+                <div class="form-group">
+                    <label for="serviceType" data-i18n="form.serviceType">Type de service *</label>
+                    <select id="serviceType" required>
+                        <option value="Traduction de documents" selected data-i18n="form.serviceDoc">Traduction de documents</option>
+                        <option value="Interprétation en direct" data-i18n="form.serviceInterp">Interprétation en direct</option>
+                        <option value="Transcription audio/vidéo" data-i18n="form.serviceTransc">Transcription audio/vidéo</option>
+                        <option value="Traduction certifiée/assermentée" data-i18n="form.serviceCert">Traduction certifiée/assermentée</option>
+                        <option value="Autre" data-i18n="form.serviceOther">Autre</option>
+                    </select>
+                    <span class="error-msg" data-i18n="form.errorRequired">Ce champ est obligatoire.</span>
+                </div>
+
+                <!-- Délai -->
+                <div class="form-group">
+                    <label for="deadline" data-i18n="form.deadline">Délai souhaité (optionnel)</label>
+                    <input type="date" id="deadline">
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description" data-i18n="form.description">Description (2-3 phrases)</label>
+                    <textarea id="description" rows="3" placeholder="" data-i18n-attr="placeholder:form.descPlaceholder"></textarea>
+                </div>
+
+                <!-- Honeypot (spam protection) -->
+                <input type="text" name="website" id="website" style="display:none" tabindex="-1" autocomplete="off">
+
+                <!-- Submit -->
+                <div class="form-submit-area">
+                    <button type="submit" class="btn btn-primary" data-i18n="form.submit">Envoyer sur WhatsApp</button>
+                </div>
+                <a href="https://wa.me/2250555594859" class="form-whatsapp-link" target="_blank" rel="noopener" data-i18n="form.directWhatsApp">Ou discuter directement sur WhatsApp</a>
+            </form>
+
+            <!-- Confirmation Message -->
+            <div class="confirmation" id="confirmation">
+                <div class="check-icon">✅</div>
+                <h3 data-i18n="confirm.title">Demande envoyée !</h3>
+                <p data-i18n="confirm.response">Nous vous répondrons sous 24h.</p>
+                <p class="privacy-note" data-i18n="confirm.privacy">🔒 Pour protéger vos données, fermez cet onglet après avoir envoyé votre message WhatsApp.</p>
+                <button class="btn btn-primary" id="newRequest" style="margin-top:var(--space-md);" data-i18n="confirm.newRequest">Nouvelle demande</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Edul<span>angues</span></div>
+            <p style="font-size:0.85rem;opacity:0.8;" data-i18n="footer.tagline">Services de Traduction & Interprétation</p>
+            <div class="footer-links">
+                <a href="#services" data-i18n="footer.services">Services</a>
+                <a href="#quote" data-i18n="footer.contact">Contact</a>
+                <a href="#languages" data-i18n="footer.languages">Langues</a>
+            </div>
+            <div class="footer-contact">
+                <!-- Email is HTML-entity encoded to prevent scraping -->
+                <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#101;&#100;&#117;&#108;&#97;&#110;&#103;&#117;&#101;&#115;&#46;&#99;&#111;&#109;">&#99;&#111;&#110;&#116;&#97;&#99;&#116;&#64;&#101;&#100;&#117;&#108;&#97;&#110;&#103;&#117;&#101;&#115;&#46;&#99;&#111;&#109;</a><br>
+                WhatsApp : +225 05 55 59 48 59
+                <div class="footer-whatsapp-hint">✅ Vérifiez que le numéro commence par +225</div>
+            </div>
+            <div class="footer-lang">
+                <div class="lang-toggle" role="group" aria-label="Changer la langue" data-i18n-attr="aria-label:lang.switchTo">
+                    <button class="lang-btn active" aria-label="Français — langue actuelle" aria-pressed="true" data-lang="fr" data-i18n-attr="aria-label:lang.frActive">🇫🇷</button>
+                    <button class="lang-btn" aria-label="Passer en anglais" aria-pressed="false" data-lang="en" data-i18n-attr="aria-label:lang.enInactive">🇬🇧</button>
+                </div>
+            </div>
+            <div class="footer-privacy">
+                <strong data-i18n="privacy.heading">Confidentialité</strong><br>
+                <span data-i18n="privacy.text">Vos données (nom, téléphone, description du projet) sont utilisées uniquement pour établir votre devis. Elles ne sont jamais partagées avec des tiers. Vous pouvez demander leur suppression à tout moment par email ou WhatsApp.</span>
+            </div>
+            <div class="footer-bottom">
+                © <span id="currentYear">2026</span> Edulangues. <span data-i18n="footer.rights">Tous droits réservés.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button class="back-to-top" id="backToTop" aria-label="Retour en haut" data-i18n-attr="aria-label:backToTop">↑</button>
+
+    <!-- ========== COOKIE NOTICE ========== -->
+    <div class="cookie-notice" id="cookieNotice">
+        <span data-i18n="cookie.text">🍪 Ce site utilise le stockage local uniquement pour mémoriser votre langue.</span>
+        <button class="cookie-dismiss" id="cookieDismiss" data-i18n="cookie.dismiss">Compris</button>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        /* ========== CONFIGURATION ========== */
+        /* Update these values to customize the site */
+        const CONFIG = {
+            company: {
+                name: "Edulangues",
+                tagline: "Traduction & Interprétation",
+            },
+            contact: {
+                whatsapp: "2250555594859", // No + sign, numbers only
+                email: "contact@edulangues.com",
+                responseTime: "24h",
+            },
+            images: {
+                logo: null, // null = text placeholder. Set to "assets/logo.svg" when ready
+                hero: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80", // REPLACE with your image
+            },
+            stats: {
+                documents: "500+",
+                clients: "200+",
+                experience: "5+",
+            },
+            form: {
+                minSubmitTime: 5000, // 5 seconds minimum before form can be submitted
+            }
+        };
+
+        /* ========== I18N TRANSLATION DICTIONARY ========== */
+        const i18n = {
+            fr: {
+                meta: {
+                    title: "Edulangues — Traduction & Interprétation",
+                    description: "Services linguistiques certifiés en 8 langues. Traduction de documents, interprétation en direct, transcription et traduction assermentée. Demandez un devis."
+                },
+                a11y: {
+                    skipLink: "Passer au contenu",
+                    menuOpen: "Menu de navigation",
+                    menuClose: "Fermer le menu"
+                },
+                lang: {
+                    switchTo: "Changer la langue",
+                    frActive: "Français — langue actuelle",
+                    frInactive: "Passer en français",
+                    enActive: "English — current language",
+                    enInactive: "Switch to English"
+                },
+                nav: {
+                    services: "Services",
+                    languages: "Langues",
+                    howItWorks: "Comment ça marche",
+                    requestQuote: "Demander un devis"
+                },
+                hero: {
+                    headline: "Traduction & Interprétation de Précision",
+                    subtitle: "Services linguistiques certifiés en 8 langues. Traduction de documents, interprétation en direct, transcription et traduction assermentée.",
+                    cta: "Demander un devis",
+                    howItWorks: "Comment ça marche →"
+                },
+                stats: {
+                    documents: "documents traduits",
+                    clients: "clients satisfaits",
+                    experience: "ans d'expérience"
+                },
+                services: {
+                    heading: "Nos Services",
+                    subtitle: "Solutions linguistiques complètes",
+                    docTitle: "Traduction de Documents",
+                    docDesc: "Nous traduisons différents types de documents : juridique, médical, technique, marketing, finance, mines et énergies, etc.",
+                    interpTitle: "Interprétation en Direct",
+                    interpDesc: "Interprétation en temps réel par vidéo ou téléphone pour vos réunions, conférences et rendez-vous professionnels.",
+                    transcTitle: "Transcription Audio/Vidéo",
+                    transcDesc: "Transcription fidèle et traduction d'interviews, podcasts, webinaires et enregistrements avec précision.",
+                    certTitle: "Traduction Certifiée / Assermentée",
+                    certDesc: "Traductions officielles certifiées acceptées par les tribunaux, les administrations et les universités."
+                },
+                languages: {
+                    heading: "Langues",
+                    subtitle: "Toutes les combinaisons disponibles parmi nos 8 langues",
+                    fr: "Français", en: "Anglais", es: "Espagnol", zh: "Chinois",
+                    it: "Italien", de: "Allemand", pt: "Portugais", tr: "Turc"
+                },
+                team: {
+                    heading: "Notre Équipe",
+                    slide1: "Traducteurs expérimentés et certifiés",
+                    slide2: "Confidentialité à toutes les étapes",
+                    slide3: "Contrôle de qualité et suivi continu"
+                },
+                howItWorks: {
+                    heading: "Comment ça marche",
+                    subtitle: "Un processus simple et transparent",
+                    step1Title: "Demander un devis",
+                    step1Desc: "Remplissez le formulaire avec les détails de votre projet.",
+                    step2Title: "Recevoir votre devis",
+                    step2Desc: "Nous vous envoyons un devis personnalisé sous 24h.",
+                    step3Title: "Confirmer & Payer",
+                    step3Desc: "Approuvez le devis et procédez au paiement.",
+                    step4Title: "Livraison",
+                    step4Desc: "Recevez votre document traduit ou rejoignez votre session d'interprétation."
+                },
+                form: {
+                    heading: "Demander un devis",
+                    subtitle: "Parlez-nous de votre projet et nous vous répondrons rapidement",
+                    name: "Nom complet *",
+                    namePlaceholder: "Votre nom",
+                    whatsapp: "Numéro WhatsApp (ou téléphone) *",
+                    sourceLang: "Langue source *",
+                    targetLang: "Langue cible *",
+                    serviceType: "Type de service *",
+                    serviceDoc: "Traduction de documents",
+                    serviceInterp: "Interprétation en direct",
+                    serviceTransc: "Transcription audio/vidéo",
+                    serviceCert: "Traduction certifiée/assermentée",
+                    serviceOther: "Autre",
+                    deadline: "Délai souhaité (optionnel)",
+                    description: "Description (2-3 phrases)",
+                    descPlaceholder: "Décrivez votre projet en quelques phrases...",
+                    submit: "Envoyer sur WhatsApp",
+                    directWhatsApp: "Ou discuter directement sur WhatsApp",
+                    errorRequired: "Ce champ est obligatoire.",
+                    errorPhone: "Veuillez entrer un numéro valide."
+                },
+                confirm: {
+                    title: "Demande envoyée !",
+                    response: "Nous vous répondrons sous 24h.",
+                    privacy: "🔒 Pour protéger vos données, fermez cet onglet après avoir envoyé votre message WhatsApp.",
+                    newRequest: "Nouvelle demande"
+                },
+                footer: {
+                    tagline: "Services de Traduction & Interprétation",
+                    services: "Services", contact: "Contact", languages: "Langues",
+                    rights: "Tous droits réservés."
+                },
+                privacy: {
+                    heading: "Confidentialité",
+                    text: "Vos données (nom, téléphone, description du projet) sont utilisées uniquement pour établir votre devis. Elles ne sont jamais partagées avec des tiers. Vous pouvez demander leur suppression à tout moment par email ou WhatsApp."
+                },
+                cookie: {
+                    text: "🍪 Ce site utilise le stockage local uniquement pour mémoriser votre langue.",
+                    dismiss: "Compris"
+                },
+                backToTop: "Retour en haut"
+            },
+            en: {
+                meta: {
+                    title: "Edulangues — Translation & Interpretation",
+                    description: "Certified language services in 8 languages. Document translation, live interpretation, transcription, and sworn translation. Request a quote."
+                },
+                a11y: {
+                    skipLink: "Skip to content",
+                    menuOpen: "Navigation menu",
+                    menuClose: "Close menu"
+                },
+                lang: {
+                    switchTo: "Change language",
+                    frActive: "French — current language",
+                    frInactive: "Switch to French",
+                    enActive: "English — current language",
+                    enInactive: "Passer en anglais"
+                },
+                nav: {
+                    services: "Services",
+                    languages: "Languages",
+                    howItWorks: "How It Works",
+                    requestQuote: "Request a Quote"
+                },
+                hero: {
+                    headline: "Expert Translation & Interpretation",
+                    subtitle: "Certified language services in 8 languages. Document translation, live interpretation, transcription, and sworn translation.",
+                    cta: "Request a Quote",
+                    howItWorks: "How It Works →"
+                },
+                stats: {
+                    documents: "documents translated",
+                    clients: "satisfied clients",
+                    experience: "years of experience"
+                },
+                services: {
+                    heading: "Our Services",
+                    subtitle: "Comprehensive language solutions",
+                    docTitle: "Document Translation",
+                    docDesc: "We translate various types of documents: legal, medical, technical, marketing, finance, mining & energy, and more.",
+                    interpTitle: "Live Interpretation",
+                    interpDesc: "Real-time interpretation via video or phone for meetings, conferences, and appointments.",
+                    transcTitle: "Audio/Video Transcription",
+                    transcDesc: "Precise transcription and translation of interviews, podcasts, webinars, and recordings.",
+                    certTitle: "Certified / Sworn Translation",
+                    certDesc: "Official certified translations accepted by courts, government bodies, and universities."
+                },
+                languages: {
+                    heading: "Languages",
+                    subtitle: "All combinations available among our 8 languages",
+                    fr: "French", en: "English", es: "Spanish", zh: "Chinese",
+                    it: "Italian", de: "German", pt: "Portuguese", tr: "Turkish"
+                },
+                team: {
+                    heading: "Our Team",
+                    slide1: "Experienced and certified translators",
+                    slide2: "Confidentiality at every stage",
+                    slide3: "Quality control and continuous follow-up"
+                },
+                howItWorks: {
+                    heading: "How It Works",
+                    subtitle: "A simple and transparent process",
+                    step1Title: "Request a Quote",
+                    step1Desc: "Fill out the form with your project details.",
+                    step2Title: "Receive Your Quote",
+                    step2Desc: "We send you a custom quote within 24 hours.",
+                    step3Title: "Confirm & Pay",
+                    step3Desc: "Approve the quote and proceed with payment.",
+                    step4Title: "Delivery",
+                    step4Desc: "Receive your translated document or join your interpretation session."
+                },
+                form: {
+                    heading: "Request a Quote",
+                    subtitle: "Tell us about your project and we'll get back to you quickly",
+                    name: "Full name *",
+                    namePlaceholder: "Your name",
+                    whatsapp: "WhatsApp number (or phone) *",
+                    sourceLang: "Source language *",
+                    targetLang: "Target language *",
+                    serviceType: "Service type *",
+                    serviceDoc: "Document translation",
+                    serviceInterp: "Live interpretation",
+                    serviceTransc: "Audio/video transcription",
+                    serviceCert: "Certified/sworn translation",
+                    serviceOther: "Other",
+                    deadline: "Desired deadline (optional)",
+                    description: "Description (2-3 sentences)",
+                    descPlaceholder: "Describe your project in a few sentences...",
+                    submit: "Send on WhatsApp",
+                    directWhatsApp: "Or chat directly on WhatsApp",
+                    errorRequired: "This field is required.",
+                    errorPhone: "Please enter a valid number."
+                },
+                confirm: {
+                    title: "Request sent!",
+                    response: "We will respond within 24 hours.",
+                    privacy: "🔒 To protect your data, close this tab after sending your WhatsApp message.",
+                    newRequest: "New request"
+                },
+                footer: {
+                    tagline: "Translation & Interpretation Services",
+                    services: "Services", contact: "Contact", languages: "Languages",
+                    rights: "All rights reserved."
+                },
+                privacy: {
+                    heading: "Privacy",
+                    text: "Your data (name, phone, project description) is used solely to prepare your quote. It is never shared with third parties. You can request its deletion at any time by email or WhatsApp."
+                },
+                cookie: {
+                    text: "🍪 This site uses local storage only to remember your language.",
+                    dismiss: "Got it"
+                },
+                backToTop: "Back to top"
+            }
+        };
+
+        /* ========== STATE ========== */
+        let currentLang = localStorage.getItem('lang') || 'fr';
+        const pageLoadTime = Date.now();
+
+        /* ========== SANITIZE ========== */
+        function sanitize(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* ========== I18N SWITCH ========== */
+        function getNestedValue(obj, path) {
+            return path.split('.').reduce((o, k) => (o || {})[k], obj);
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                const value = getNestedValue(i18n[lang], key);
+                if (value) el.textContent = value;
+            });
+
+            // Update attributes (aria-label, placeholder, etc.)
+            document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+                const attrs = el.dataset.i18nAttr.split(';');
+                attrs.forEach(attrPair => {
+                    const [attr, key] = attrPair.split(':');
+                    const value = getNestedValue(i18n[lang], key.trim());
+                    if (value) el.setAttribute(attr.trim(), value.trim());
+                });
+            });
+
+            // Update <title> and <meta> description
+            document.title = getNestedValue(i18n[lang], 'meta.title');
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) metaDesc.content = getNestedValue(i18n[lang], 'meta.description');
+
+            // Sync all language toggles
+            updateAllToggles(lang);
+
+            // Rebuild select options to reflect language change
+            rebuildSelectOptions();
+        }
+
+        function updateAllToggles(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const isActive = btn.dataset.lang === lang;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-pressed', isActive);
+            });
+        }
+
+        function rebuildSelectOptions() {
+            // Update source and target language selects
+            const langSelects = ['sourceLang', 'targetLang'];
+            const langKeys = ['fr', 'en', 'es', 'zh', 'it', 'de', 'pt', 'tr'];
+            const flagMap = { fr: '🇫🇷', en: '🇬🇧', es: '🇪🇸', zh: '🇨🇳', it: '🇮🇹', de: '🇩🇪', pt: '🇵🇹', tr: '🇹🇷' };
+            const valueMap = { fr: 'Français', en: 'Anglais', es: 'Espagnol', zh: 'Chinois', it: 'Italien', de: 'Allemand', pt: 'Portugais', tr: 'Turc' };
+
+            langSelects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                const currentValue = select.value;
+                select.querySelectorAll('option').forEach(option => {
+                    const optValue = option.value;
+                    const langKey = langKeys.find(k => valueMap[k] === optValue);
+                    if (langKey) {
+                        const langName = getNestedValue(i18n[currentLang], `languages.${langKey}`);
+                        option.textContent = `${flagMap[langKey]} ${langName}`;
+                    }
+                });
+                select.value = currentValue;
+            });
+
+            // Update service type select
+            const serviceSelect = document.getElementById('serviceType');
+            if (serviceSelect) {
+                const currentValue = serviceSelect.value;
+                const serviceKeys = ['serviceDoc', 'serviceInterp', 'serviceTransc', 'serviceCert', 'serviceOther'];
+                const serviceValues = ['Traduction de documents', 'Interprétation en direct', 'Transcription audio/vidéo', 'Traduction certifiée/assermentée', 'Autre'];
+                serviceSelect.querySelectorAll('option').forEach((option, i) => {
+                    if (i < serviceKeys.length) {
+                        option.textContent = getNestedValue(i18n[currentLang], `form.${serviceKeys[i]}`);
+                    }
+                });
+                serviceSelect.value = currentValue;
+            }
+        }
+
+        /* ========== MOBILE MENU ========== */
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = menuToggle.querySelector('svg');
+
+        const iconMenu = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+        const iconClose = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.setAttribute('aria-label', isOpen
+                ? getNestedValue(i18n[currentLang], 'a11y.menuClose')
+                : getNestedValue(i18n[currentLang], 'a11y.menuOpen'));
+            menuIcon.innerHTML = isOpen ? iconClose : iconMenu;
+        });
+
+        // Close menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', getNestedValue(i18n[currentLang], 'a11y.menuOpen'));
+                menuIcon.innerHTML = iconMenu;
+            });
+        });
+
+        /* ========== LANGUAGE TOGGLE HANDLERS ========== */
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchLanguage(btn.dataset.lang);
+            });
+        });
+
+        /* ========== FORM VALIDATION & SUBMISSION ========== */
+        const quoteForm = document.getElementById('quoteForm');
+        const confirmation = document.getElementById('confirmation');
+
+        function showFieldError(field, message) {
+            const group = field.closest('.form-group');
+            if (group) {
+                group.classList.add('error');
+                const errorMsg = group.querySelector('.error-msg');
+                if (errorMsg && message) errorMsg.textContent = message;
+            }
+        }
+
+        function clearFieldError(field) {
+            const group = field.closest('.form-group');
+            if (group) group.classList.remove('error');
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const phoneRegex = /^\+?[0-9]{8,15}$/;
+
+            // Clear all errors
+            quoteForm.querySelectorAll('.form-group.error').forEach(g => g.classList.remove('error'));
+
+            // Required fields
+            const requiredFields = quoteForm.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    showFieldError(field, getNestedValue(i18n[currentLang], 'form.errorRequired'));
+                    isValid = false;
+                }
+            });
+
+            // Phone validation
+            const whatsapp = document.getElementById('whatsapp');
+            if (whatsapp.value.trim() && !phoneRegex.test(whatsapp.value.trim())) {
+                showFieldError(whatsapp, getNestedValue(i18n[currentLang], 'form.errorPhone'));
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        quoteForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Time check: reject if submitted too fast
+            if (Date.now() - pageLoadTime < CONFIG.form.minSubmitTime) {
+                showConfirmation();
+                return;
+            }
+
+            // Honeypot check
+            if (document.getElementById('website').value) {
+                showConfirmation();
+                return;
+            }
+
+            // Validate
+            if (!validateForm()) return;
+
+            // Gather sanitized data
+            const name = sanitize(document.getElementById('name').value.trim());
+            const whatsappVal = sanitize(document.getElementById('whatsapp').value.trim());
+            const sourceLang = sanitize(document.getElementById('sourceLang').value);
+            const targetLang = sanitize(document.getElementById('targetLang').value);
+            const serviceType = sanitize(document.getElementById('serviceType').value);
+            const deadline = sanitize(document.getElementById('deadline').value || 'Non spécifié');
+            const description = sanitize(document.getElementById('description').value.trim() || 'Non spécifié');
+
+            // Build message with natural line breaks
+            const messageFR = `Bonjour Edulangues !
+
+*Nom :* ${name}
+*WhatsApp :* ${whatsappVal}
+*Service :* ${serviceType}
+*Langues :* ${sourceLang} → ${targetLang}
+*Délai :* ${deadline}
+
+*Description :*
+${description}`;
+
+            const messageEN = `Hello Edulangues!
+
+*Name:* ${name}
+*WhatsApp:* ${whatsappVal}
+*Service:* ${serviceType}
+*Languages:* ${sourceLang} → ${targetLang}
+*Deadline:* ${deadline}
+
+*Description:*
+${description}`;
+
+            const message = currentLang === 'fr' ? messageFR : messageEN;
+            const whatsappUrl = `https://wa.me/${CONFIG.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank', 'noopener');
+
+            // Show confirmation
+            showConfirmation();
+        });
+
+        function showConfirmation() {
+            quoteForm.style.display = 'none';
+            confirmation.classList.add('active');
+            confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        document.getElementById('newRequest').addEventListener('click', function() {
+            quoteForm.reset();
+            // Re-apply defaults
+            document.getElementById('sourceLang').value = 'Français';
+            document.getElementById('targetLang').value = 'Anglais';
+            document.getElementById('serviceType').value = 'Traduction de documents';
+            // Rebuild options in case language was switched
+            rebuildSelectOptions();
+            quoteForm.querySelectorAll('.form-group.error').forEach(g => g.classList.remove('error'));
+            quoteForm.style.display = 'block';
+            confirmation.classList.remove('active');
+            quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Clear errors on input
+        quoteForm.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', () => clearFieldError(field));
+        });
+
+        /* ========== SMOOTH SCROLL FOR ALL ANCHOR LINKS ========== */
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        /* ========== BACK TO TOP ========== */
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ========== CAROUSEL ========== */
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselDots = document.getElementById('carouselDots').querySelectorAll('.carousel-dot');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let autoScrollInterval;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carouselDots.forEach(dot => {
+                dot.classList.toggle('active', parseInt(dot.dataset.index) === currentSlide);
+            });
+        }
+
+        carouselDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(parseInt(dot.dataset.index));
+                resetAutoScroll();
+            });
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        carouselTrack.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+        carouselTrack.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentSlide < totalSlides - 1) {
+                    goToSlide(currentSlide + 1);
+                } else if (diff < 0 && currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+                resetAutoScroll();
+            }
+        });
+
+        function autoScroll() {
+            if (window.innerWidth < 1024 && !prefersReducedMotion) {
+                autoScrollInterval = setInterval(() => {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    goToSlide(currentSlide);
+                }, 3500);
+            }
+        }
+
+        function resetAutoScroll() {
+            clearInterval(autoScrollInterval);
+            autoScroll();
+        }
+
+        // Pause on hover
+        carouselTrack.addEventListener('mouseenter', () => clearInterval(autoScrollInterval));
+        carouselTrack.addEventListener('mouseleave', autoScroll);
+
+        autoScroll();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                clearInterval(autoScrollInterval);
+                goToSlide(0);
+            } else {
+                resetAutoScroll();
+            }
+        });
+
+        /* ========== COOKIE NOTICE ========== */
+        const cookieNotice = document.getElementById('cookieNotice');
+        const cookieDismiss = document.getElementById('cookieDismiss');
+
+        function dismissCookie() {
+            cookieNotice.classList.add('hidden');
+            localStorage.setItem('cookieDismissed', 'true');
+            backToTopBtn.classList.add('bottom-adjusted');
+        }
+
+        if (localStorage.getItem('cookieDismissed')) {
+            cookieNotice.classList.add('hidden');
+            backToTopBtn.classList.add('bottom-adjusted');
+        }
+
+        cookieDismiss.addEventListener('click', dismissCookie);
+
+        /* ========== CLICKJACKING PROTECTION ========== */
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+
+        /* ========== CURRENT YEAR ========== */
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /* ========== INITIALIZE ========== */
+        switchLanguage(currentLang);
+    </script>
+</body>
+</html>
